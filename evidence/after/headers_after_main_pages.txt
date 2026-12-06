@@ -1,0 +1,54 @@
+HTTP/2 200 
+accept-ranges: bytes
+age: 0
+cache-control: public,max-age=0,must-revalidate
+cache-status: "Netlify Edge"; fwd=stale; fwd-status=200; stored
+content-security-policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-type: text/html; charset=UTF-8
+date: Sun, 06 Dec 2026 18:16:07 GMT
+etag: "35955cde6cced8424324e7241ddc40f1-ssl"
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+server: Netlify
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-nf-request-id: 01M96940M9P6PRMTM5Y3QQ85CS
+
+HTTP/2 200 
+accept-ranges: bytes
+age: 0
+cache-control: public,max-age=0,must-revalidate
+cache-status: "Netlify Edge"; fwd=miss; fwd-status=200; stored
+content-security-policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-type: text/html; charset=UTF-8
+date: Sun, 06 Dec 2026 18:16:07 GMT
+etag: "0bdb81ea3df186bbc52f96d4e1340a3c-ssl"
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+server: Netlify
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-nf-request-id: 01M96940Q2ZRQ4C460XH4Z562B
+
+HTTP/2 200 
+accept-ranges: bytes
+age: 0
+cache-control: public,max-age=0,must-revalidate
+cache-status: "Netlify Edge"; fwd=miss; fwd-status=200; stored
+content-security-policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-type: text/html; charset=UTF-8
+date: Sun, 06 Dec 2026 18:16:07 GMT
+etag: "72dec2372260367055791767fbfd9701-ssl"
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+server: Netlify
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-nf-request-id: 01M96940S3867YY3H74KDN8WFE
+

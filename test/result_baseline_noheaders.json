@@ -1,0 +1,58 @@
+{
+ "/": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/about": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/care": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/services": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/contact": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/quote": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/quote-thanks": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ },
+ "/collections": {
+  "status": 200,
+  "csp_header": false,
+  "xfo": null,
+  "violations": [],
+  "page_errors": []
+ }
+}

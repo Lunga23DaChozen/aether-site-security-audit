@@ -1,0 +1,98 @@
+# Deployed to aetherdesign-za.netlify.app on 6 Dec 2026 (replaces the earlier _headers that only covered three showcase collections).
+# Goal: fix the missing-header findings reported by Mozilla Observatory (C-, 45/100) on the main site.
+# Design rule: no two rules set the same header for the same URL, so nothing depends on how
+# Netlify merges duplicate headers. Strict-Transport-Security is already sent by Netlify and is not repeated here.
+
+# 1. Low-risk headers for every URL on the site.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# 2. Content-Security-Policy for the main marketing pages only.
+#    Allows: own files, the Netlify-injected GA4 snippet (G-0CXCXS28YC) with its inline config pinned by hash,
+#    Google Fonts (stylesheet + font files). Everything else is blocked.
+#    Four sha256 script values are the site's own inline scripts (computed 6 Dec 2026). One more script hash and one style hash
+#    cover the inline code Netlify injects into every production page (its 'hud' iframe); without them the browser console
+#    logs two harmless CSP violations per page. If an inline script changes, its hash must be regenerated or it will be blocked.
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/about
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/about.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/care
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/care.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/services
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/services.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/contact
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/contact.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/quote
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/quote.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/quote-thanks
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/quote-thanks.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/collections
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/collections.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aPQX4IisoFR5h5l5+VFP2r0PLMeHQhYsW5RG6ELSxZs=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' 'sha256-pthC5VRJJChBzbsDqHlzT3FIgq70HwUX4okO4wEMttM=' 'sha256-wdSizUVrV37e8oeBHozPc82UnR6VqUAWzpu30DwVtaM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# 3. Existing CSP for the three 3D showcase collections (unchanged from the 4 Dec 2026 deploy; duplicated
+#    X-Content-Type-Options / X-Frame-Options / Referrer-Policy / Permissions-Policy / HSTS lines moved to rule 1 / Netlify).
+
+/collections/casa-mare/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; media-src 'self'; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/collections/casa-mare/a/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/collections/kova/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' https://www.googletagmanager.com; style-src 'self' 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg='; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; media-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/collections/kova/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/collections/abyss/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/collections/abyss/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/collections/abyss/assets/echo7/idle-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/collections/abyss/assets/echo7/echo7.*
+  Cache-Control: public, max-age=31536000, immutable
+
+/collections/abyss/assets/echo7/orbit/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/collections/abyss/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

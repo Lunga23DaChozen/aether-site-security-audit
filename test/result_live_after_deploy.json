@@ -1,0 +1,102 @@
+{
+ "/": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/about": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/care": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/services": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/contact": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/quote": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/quote-thanks": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/collections": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/collections.html?order=casa-mare": {
+  "status": 200,
+  "csp": true,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "order_modal_visible": "no modal selector found"
+ },
+ "/collections/casa-mare/": {
+  "status": 200,
+  "csp": true,
+  "violations": [
+   "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-/iP+tFDSqtGv/xGd1oX7Kj4gA29Glm9fGZVwkDDmXEk='), or a nonce ('nonce-..",
+   "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' https://www.googletagmanager.com'. Either the 'unsafe-inline' keyw"
+  ],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/collections/kova/": {
+  "status": 200,
+  "csp": true,
+  "violations": [
+   "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256",
+   "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' https://www.googletagmanager.com'. Either the 'unsafe-inline' keyw"
+  ],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/collections/abyss/": {
+  "status": 200,
+  "csp": true,
+  "violations": [
+   "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'wasm-unsafe-eval' 'sha256-d6EFV4OdKRdFG3ml14NRy/3OMIutK0r8PamWtSE3Am8=' https://www.googletagmanager.com'. Either the '"
+  ],
+  "page_errors": [],
+  "failed_requests": []
+ },
+ "/collections/restaurant/": {
+  "status": 200,
+  "csp": false,
+  "violations": [],
+  "page_errors": [],
+  "failed_requests": []
+ }
+}

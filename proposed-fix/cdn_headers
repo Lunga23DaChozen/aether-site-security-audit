@@ -1,0 +1,8 @@
+# Deployed as _headers to aether-social-cdn.netlify.app on 6 Dec 2026.
+# The media host serves images and video only. nosniff stops browsers treating an uploaded file as a script.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'
